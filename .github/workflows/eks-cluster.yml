@@ -14,7 +14,7 @@ defaults:
     working-directory: "terraform"
 jobs:
   provision_resource:
-    # if: false
+    if: false
     runs-on: ubuntu-latest
 
     steps:
@@ -52,7 +52,7 @@ jobs:
 
   destroy_resources:
     runs-on: ubuntu-latest
-    if: false
+    if: true
     steps:
       - name: checkout
         uses: actions/checkout@v5
