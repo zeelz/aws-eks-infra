@@ -47,7 +47,7 @@ jobs:
       - name: Send EKS Cluster name to Slack
         run: |
           EKS_CLUSTER_NAME=$(terraform output -raw cluster_name)
-          curl -X POST --header "Content-Type: application/json" -d "{\"text\": \"EKS cluster $EKS_CLUSTER_NAME created!\"}" \
+          curl -X POST --header "Content-Type: application/json" -d "{\"text\": \"EKS cluster $EKS_CLUSTER_NAME created!!\"}" \
           ${{ vars.SLACK_WEBHOOK_URL }}
 
   destroy_resources:
