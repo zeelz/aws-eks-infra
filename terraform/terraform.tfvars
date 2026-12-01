@@ -1,5 +1,5 @@
 aws_region   = "us-east-1"
-cluster_name = "eks-cluster-08"
+cluster_name = "eks-cluster-10"
 vpc_id = "vpc-0daa5a5bfcb587f51"
 
 # 2 public + 2 private

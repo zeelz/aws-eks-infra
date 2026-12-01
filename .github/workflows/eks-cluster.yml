@@ -1,5 +1,5 @@
 name: Provision EKS cluster
-# run provision vs destroy job by commenting/uncommenting if: false prop
+# run provision vs destroy job by update if: true/false prop
 
 on:
   push:
