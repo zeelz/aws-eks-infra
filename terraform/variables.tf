@@ -32,3 +32,22 @@ variable "node_group_role_arn" {
   description = "Existing EKS node group IAM role ARN"
   type        = string
 }
+
+variable "console_admin_principal_arn" {
+  description = "Admin EKS console access principal"
+  type        = string
+}
+variable "console_admin_policy_arn" {
+  description = "Admin EKS console access policy"
+  type        = string
+}
+
+variable "gitlab_access_principal_arn" {
+  description = "Principal for cluster access entry for Gitlab CI should Gitlab CI"
+  type        = string
+}
+
+variable "gitlab_access_policy_arn" {
+  description = "Policy for cluster access entry for Gitlab CI should Gitlab CI"
+  type        = string
+}

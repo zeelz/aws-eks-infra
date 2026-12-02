@@ -18,3 +18,9 @@ private_subnet_ids = [
 
 cluster_role_arn = "arn:aws:iam::553917154144:role/eks-cluster-role"
 node_group_role_arn = "arn:aws:iam::553917154144:role/node-group-role"
+
+console_admin_principal_arn = "arn:aws:iam::553917154144:root"
+console_admin_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+gitlab_access_principal_arn = "arn:aws:iam::553917154144:role/oidc-role-gitlab"
+gitlab_access_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"

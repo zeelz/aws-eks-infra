@@ -51,6 +51,45 @@ resource "aws_eks_cluster" "main" {
   }
 }
 
+# Explicit cluster access entry for Gitlab CI
+# Should Gitlab CI needs to deploy app to cluster
+# Cluster is provisioned by Github Actions and adds its own role
+
+resource "aws_eks_access_entry" "gitlab_access" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = var.gitlab_access_principal_arn
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "gitlab_access" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = var.gitlab_access_principal_arn
+  policy_arn    = var.gitlab_access_policy_arn
+
+  access_scope {
+    type = "cluster"
+  }
+}
+
+# AWS Console admin now requires AmazonEKSAdminViewPolicy to list cluster resources
+
+resource "aws_eks_access_entry" "console_admin" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = var.console_admin_principal_arn
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "console_admin" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = var.console_admin_principal_arn
+  # principal_arn = aws_eks_access_entry.console_admin.principal_arn
+  policy_arn    = var.console_admin_policy_arn
+
+  access_scope {
+    type = "cluster"
+  }
+}
+
 # -------------------------
 # Managed Node Group
 # -------------------------
@@ -58,7 +97,6 @@ resource "aws_eks_cluster" "main" {
 resource "aws_eks_node_group" "main" {
   cluster_name    = aws_eks_cluster.main.name
   node_group_name = "${var.cluster_name}-nodes"
-
   node_role_arn = var.node_group_role_arn
 
   # Put worker nodes in the private subnets
