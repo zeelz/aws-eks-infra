@@ -63,7 +63,7 @@ resource "aws_eks_access_entry" "gitlab_access" {
 
 resource "aws_eks_access_policy_association" "gitlab_access" {
   cluster_name  = aws_eks_cluster.main.name
-  principal_arn = var.gitlab_access_principal_arn
+  principal_arn = aws_eks_access_entry.gitlab_access.principal_arn # established dependecy so the entry gets created before association
   policy_arn    = var.gitlab_access_policy_arn
 
   access_scope {
@@ -81,8 +81,7 @@ resource "aws_eks_access_entry" "console_admin" {
 
 resource "aws_eks_access_policy_association" "console_admin" {
   cluster_name  = aws_eks_cluster.main.name
-  principal_arn = var.console_admin_principal_arn
-  # principal_arn = aws_eks_access_entry.console_admin.principal_arn
+  principal_arn = aws_eks_access_entry.console_admin.principal_arn
   policy_arn    = var.console_admin_policy_arn
 
   access_scope {
