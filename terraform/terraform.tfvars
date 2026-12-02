@@ -1,5 +1,5 @@
 aws_region   = "us-east-1"
-cluster_name = "eks-cluster-11"
+cluster_name = "eks-cluster-12"
 vpc_id = "vpc-0daa5a5bfcb587f51"
 
 # 2 public + 2 private
@@ -20,7 +20,7 @@ cluster_role_arn = "arn:aws:iam::553917154144:role/eks-cluster-role"
 node_group_role_arn = "arn:aws:iam::553917154144:role/node-group-role"
 
 console_admin_principal_arn = "arn:aws:iam::553917154144:root"
-console_admin_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+console_admin_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminViewPolicy"
 
 gitlab_access_principal_arn = "arn:aws:iam::553917154144:role/oidc-role-gitlab"
 gitlab_access_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
