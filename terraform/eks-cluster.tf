@@ -122,6 +122,7 @@ resource "aws_eks_node_group" "main" {
   }
 
   depends_on = [
+    aws_nat_gateway.main,
     aws_eks_cluster.main
   ]
 }

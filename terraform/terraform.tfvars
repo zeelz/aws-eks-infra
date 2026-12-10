@@ -24,3 +24,9 @@ console_admin_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdmi
 
 gitlab_access_principal_arn = "arn:aws:iam::553917154144:role/oidc-role-gitlab"
 gitlab_access_policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+# FOR NAT GATEWAY
+
+private_route_table_id = "rtb-03ef6d439bb6f2d56"
+# Create a route in the rt with natgw as target
+

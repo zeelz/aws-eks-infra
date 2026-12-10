@@ -51,3 +51,10 @@ variable "gitlab_access_policy_arn" {
   description = "Policy for cluster access entry for Gitlab CI should Gitlab CI"
   type        = string
 }
+
+variable "private_route_table_id" {
+  description = "Create a route in this rt with natgw as target"
+  type        = string
+}
+
+
