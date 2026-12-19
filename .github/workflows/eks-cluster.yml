@@ -16,7 +16,7 @@ defaults:
 jobs:
   provision_resource:
     runs-on: ubuntu-latest
-    if: true
+    if: false
     steps:
       - name: checkout
         uses: actions/checkout@v5
@@ -52,7 +52,7 @@ jobs:
 
   destroy_resources:
     runs-on: ubuntu-latest
-    if: false
+    if: true
     steps:
       - name: checkout
         uses: actions/checkout@v5
