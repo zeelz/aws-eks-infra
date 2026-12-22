@@ -11,6 +11,9 @@ branch: main
 remote: gitlab (gitlab:aws-projects-group/aws-eks-infra.git)
 branch: dev
 
+Change to TF_ACTION variable to "provision" or "destroy" as needed
+TF_ACTION: "provision" | "destroy"
+
 ## Terraform
 
-Terraform state file - s3://
+Terraform state file - s3://zeelz-terraform-bucket

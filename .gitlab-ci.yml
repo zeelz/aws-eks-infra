@@ -1,0 +1,91 @@
+
+stages:
+  - deploy
+
+variables:
+  AWS_DEFAULT_REGION: "us-east-1"
+  TF_ROOT: "terraform"
+  TF_ACTION: "provision" # Change to "destroy" when needed
+  TF_IN_AUTOMATION: "true"
+
+default:
+  image: hashicorp/terraform:1.9.8
+
+# Common setup
+.aws_terraform_setup:
+  before_script:
+    - apk add --no-cache aws-cli curl jq
+    - mkdir -p ~/.aws
+    - echo "$AWS_ID_TOKEN" > /tmp/aws-token
+    - chmod 600 /tmp/aws-token
+    - export AWS_ROLE_ARN="$AWS_OIDC_ROLE_ARN"
+    - export AWS_WEB_IDENTITY_TOKEN_FILE="/tmp/aws-token"
+    - export AWS_DEFAULT_REGION="$AWS_DEFAULT_REGION"
+    - cd "$TF_ROOT"
+    - terraform version
+    - terraform init -input=false
+
+# -------------------------
+# Provision EKS
+# -------------------------
+provision_resources:
+  extends: .aws_terraform_setup
+  stage: deploy
+
+  id_tokens:
+    AWS_ID_TOKEN:
+      aud: sts.amazonaws.com
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main" && $TF_ACTION == "provision"'
+      when: on_success
+    - when: never
+
+  script:
+    - terraform plan -input=false -no-color -out=tfplan
+    - terraform apply -input=false -auto-approve tfplan
+
+    # Slack notification
+    - |
+      EKS_CLUSTER_NAME=$(terraform output -raw cluster_name)
+
+      if [ -n "$SLACK_WEBHOOK_URL" ]; then
+        curl --fail --silent --show-error \
+          -X POST \
+          -H "Content-Type: application/json" \
+          -d "$(jq -n --arg text "EKS cluster $EKS_CLUSTER_NAME created!!" '{text: $text}')" \
+          "$SLACK_WEBHOOK_URL"
+      fi
+
+# -------------------------
+# Destroy EKS
+# -------------------------
+destroy_resources:
+  extends: .aws_terraform_setup
+  stage: deploy
+
+  id_tokens:
+    AWS_ID_TOKEN:
+      aud: https://gitlab.com #sts.amazonaws.com
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main" && $TF_ACTION == "destroy"'
+      when: on_success
+    - when: never
+
+  script:
+    # Capture output before destroying resources
+    - EKS_CLUSTER_NAME=$(terraform output -raw cluster_name)
+
+    - terraform plan -destroy -input=false -no-color
+    - terraform apply -destroy -input=false -auto-approve
+
+    # Slack notification
+    - |
+      if [ -n "$SLACK_WEBHOOK_URL" ]; then
+        curl --fail --silent --show-error \
+          -X POST \
+          -H "Content-Type: application/json" \
+          -d "$(jq -n --arg text "EKS cluster $EKS_CLUSTER_NAME deleted!" '{text: $text}')" \
+          "$SLACK_WEBHOOK_URL"
+      fi
