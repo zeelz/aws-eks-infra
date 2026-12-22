@@ -55,21 +55,21 @@ resource "aws_eks_cluster" "main" {
 # Should Gitlab CI needs to deploy app to cluster
 # Cluster is provisioned by Github Actions and adds its own role
 
-resource "aws_eks_access_entry" "gitlab_access" {
-  cluster_name  = aws_eks_cluster.main.name
-  principal_arn = var.gitlab_access_principal_arn
-  type          = "STANDARD"
-}
+# resource "aws_eks_access_entry" "gitlab_access" {
+#   cluster_name  = aws_eks_cluster.main.name
+#   principal_arn = var.gitlab_access_principal_arn
+#   type          = "STANDARD"
+# }
 
-resource "aws_eks_access_policy_association" "gitlab_access" {
-  cluster_name  = aws_eks_cluster.main.name
-  principal_arn = aws_eks_access_entry.gitlab_access.principal_arn # established dependecy so the entry gets created before association
-  policy_arn    = var.gitlab_access_policy_arn
+# resource "aws_eks_access_policy_association" "gitlab_access" {
+#   cluster_name  = aws_eks_cluster.main.name
+#   principal_arn = aws_eks_access_entry.gitlab_access.principal_arn # established dependecy so the entry gets created before association
+#   policy_arn    = var.gitlab_access_policy_arn
 
-  access_scope {
-    type = "cluster"
-  }
-}
+#   access_scope {
+#     type = "cluster"
+#   }
+# }
 
 # AWS Console admin now requires AmazonEKSAdminViewPolicy to list cluster resources
 
