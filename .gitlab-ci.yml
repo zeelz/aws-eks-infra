@@ -36,7 +36,7 @@ provision_resources:
 
   id_tokens:
     AWS_ID_TOKEN:
-      aud: sts.amazonaws.com
+      aud: https://gitlab.com #sts.amazonaws.com
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main" && $TF_ACTION == "provision"'
