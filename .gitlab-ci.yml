@@ -5,7 +5,7 @@ stages:
 variables:
   AWS_DEFAULT_REGION: "us-east-1"
   TF_ROOT: "terraform"
-  TF_ACTION: "provision" # Change to "provision" | "destroy" as needed
+  TF_ACTION: "provision" # Change this to "provision" | "destroy" as needed
   TF_IN_AUTOMATION: "true"
 
 default:
